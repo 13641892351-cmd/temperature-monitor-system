@@ -4,8 +4,8 @@ import json
 # MQTT 参数
 MQTT_BROKER = "broker.emqx.io"
 MQTT_PORT = 1883
-MQTT_TOPIC = "sc104/0000/get_temperature"
-MQTT_SET_TOPIC = "sc104/0000/set_temperature"
+MQTT_TOPIC = "sc104/9024/get_temperature"
+MQTT_SET_TOPIC = "sc104/9024/set_temperature"
 
 # 全局变量保存最新温湿度数据
 latest_temperature = None
@@ -24,7 +24,8 @@ def on_message(client, userdata, msg):
         payload = msg.payload.decode("utf-8")
         data = json.loads(payload)
         # Todo 1 开始: 更新到到全局变量latest_temperature, latest_humidity
-        # code here
+        latest_temperature = data.get("temperature")
+        latest_humidity = data.get("humidity")
         # Todo 1 结束
     except Exception as e:
         print("解析错误:", e)
@@ -38,8 +39,8 @@ def get_latest_data():
 def publish_set_temperature(temp):
     if client.is_connected():
         # Todo 2 开始：将目标温度转换为 JSON 格式，并发布到指定主题MQTT_SET_TOPIC
-        pass
-        # code here
+        payload = json.dumps({"target_temperature": temp})
+        client.publish(MQTT_SET_TOPIC, payload)
         # Todo 2 结束
     else:
         print("MQTT 未连接，无法发布设定温度")
