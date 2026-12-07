@@ -96,10 +96,4 @@ project/
 
 **服务端（Render）**：Root Directory 设为 `IoT_Dashboard_v2`；Build Command `pip install -r requirements.txt`；Start Command `python app.py`。
 
-## 8. 局限与改进
 
-- 网页需手动刷新 → 前端定时轮询
-- 无历史数据 → SQLite 持久化 + 历史曲线
-- 全局变量未加锁 → 引入 `threading.Lock`
-- 仅单设备 → 主题中加入设备 ID
-- 公共 Broker 无鉴权 → 自建 Broker + TLS
